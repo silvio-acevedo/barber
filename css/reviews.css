@@ -1,0 +1,299 @@
+/* ═══════════════════════════════════════════
+   REVIEWS SECTION
+═══════════════════════════════════════════ */
+
+.reviews {
+  padding: var(--space-9) var(--space-5);
+  background: var(--color-black-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoración fondo */
+.reviews::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Rating summary ────────────────────────── */
+.reviews__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.reviews__score {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reviews__stars {
+  display: flex;
+  gap: 6px;
+}
+
+.reviews__stars svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-gold);
+  fill: var(--color-gold);
+}
+
+.reviews__count {
+  font-size: 0.82rem;
+  color: var(--color-white-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── Carousel track ────────────────────────── */
+.reviews__carousel {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Fade lateral para simular scroll infinito */
+.reviews__carousel::before,
+.reviews__carousel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reviews__carousel::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-black-soft), transparent);
+}
+
+.reviews__carousel::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-black-soft), transparent);
+}
+
+.reviews__track {
+  display: flex;
+  gap: var(--space-5);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* ── Review card ───────────────────────────── */
+.review-card {
+  flex: 0 0 calc(100% - 2px);
+  background: var(--color-black-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: relative;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+@media (min-width: 640px) {
+  .review-card {
+    flex: 0 0 calc(50% - var(--space-5) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .review-card {
+    flex: 0 0 calc(33.333% - var(--space-5) * 2 / 3);
+  }
+}
+
+/* Comillas decorativas */
+.review-card::before {
+  content: '\201C';
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-6);
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(201, 168, 76, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Stars ─────────────────────────────────── */
+.review-card__stars {
+  display: flex;
+  gap: 3px;
+}
+
+.review-card__stars svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-gold);
+  fill: var(--color-gold);
+}
+
+/* ── Texto ─────────────────────────────────── */
+.review-card__text {
+  font-size: 0.925rem;
+  color: var(--color-white-dim);
+  line-height: 1.75;
+  flex: 1;
+  font-style: italic;
+}
+
+/* ── Author ────────────────────────────────── */
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.review-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-black);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.review-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-card__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.review-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 2px;
+}
+
+.review-card__service {
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.review-card__date {
+  font-size: 0.7rem;
+  color: var(--color-white-muted);
+}
+
+.review-card__date::before {
+  content: '·';
+  margin-right: var(--space-2);
+}
+
+/* ── Controles del carousel ────────────────── */
+.reviews__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.reviews__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  color: var(--color-gold);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+              transform var(--transition-spring);
+}
+
+.reviews__btn:hover {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: var(--color-gold);
+  transform: scale(1.08);
+}
+
+.reviews__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.reviews__btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dots */
+.reviews__dots {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.reviews__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.25);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-spring),
+              width var(--transition-base);
+  border: none;
+  padding: 0;
+}
+
+.reviews__dot.active {
+  background: var(--color-gold);
+  width: 20px;
+  border-radius: 3px;
+}
+
+/* ── CTA Google ────────────────────────────── */
+.reviews__cta {
+  text-align: center;
+  margin-top: var(--space-8);
+}
+
+.reviews__cta p {
+  font-size: 0.85rem;
+  color: var(--color-white-muted);
+  margin-bottom: var(--space-4);
+}

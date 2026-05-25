@@ -1,0 +1,639 @@
+/* ═══════════════════════════════════════════
+   BOOKING SECTION
+═══════════════════════════════════════════ */
+
+.booking {
+  padding: var(--space-9) var(--space-5);
+  background: var(--color-black);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Círculo decorativo de fondo */
+.booking::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Layout dos columnas ───────────────────── */
+.booking__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .booking__inner {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-9);
+    align-items: center;
+  }
+}
+
+/* ── Info lateral ──────────────────────────── */
+.booking__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.booking__info .section-title {
+  text-align: left;
+}
+
+.booking__info .section-eyebrow {
+  text-align: left;
+}
+
+.booking__info .section-subtitle {
+  text-align: left;
+  margin: 0;
+  max-width: 380px;
+}
+
+/* Datos de contacto */
+.booking__contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.booking__contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.booking__contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.booking__contact-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-gold);
+}
+
+.booking__contact-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-white-muted);
+  margin-bottom: 2px;
+}
+
+.booking__contact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-white-dim);
+}
+
+/* Nota */
+.booking__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(201, 168, 76, 0.05);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-gold);
+}
+
+.booking__note svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booking__note p {
+  font-size: 0.82rem;
+  color: var(--color-white-muted);
+  line-height: 1.6;
+}
+
+/* ── Form card ─────────────────────────────── */
+.booking__card {
+  background: var(--color-black-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-7);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea dorada superior */
+.booking__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-7);
+  right: var(--space-7);
+  height: 1px;
+  background: var(--gradient-gold);
+  opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+  .booking__card {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+/* ── Form ──────────────────────────────────── */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Fila de dos inputs */
+.booking-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 480px) {
+  .booking-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Field group ───────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-white-muted);
+  transition: color var(--transition-fast);
+}
+
+.field:focus-within .field__label {
+  color: var(--color-gold-light);
+}
+
+/* Input / Select base */
+.field__input,
+.field__select {
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              box-shadow var(--transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field__input::placeholder {
+  color: var(--color-white-muted);
+  font-size: 0.875rem;
+}
+
+.field__input:focus,
+.field__select:focus {
+  border-color: var(--color-gold);
+  background: rgba(201, 168, 76, 0.04);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+  outline: none;
+}
+
+/* Estado error */
+.field__input.error,
+.field__select.error {
+  border-color: #e05555;
+  box-shadow: 0 0 0 3px rgba(224, 85, 85, 0.1);
+}
+
+.field__error {
+  font-size: 0.72rem;
+  color: #e05555;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  height: 0;
+  overflow: hidden;
+}
+
+.field__error.visible {
+  opacity: 1;
+  transform: translateY(0);
+  height: auto;
+}
+
+/* Select nativo — oculto, solo para submit */
+.field__select {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* ── Custom Select ─────────────────────────── */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select__trigger {
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-white-muted);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              box-shadow var(--transition-fast);
+  text-align: left;
+}
+
+.custom-select__trigger:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.custom-select.open .custom-select__trigger,
+.custom-select__trigger:focus {
+  border-color: var(--color-gold);
+  background: rgba(201, 168, 76, 0.04);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+  outline: none;
+}
+
+.custom-select.error .custom-select__trigger {
+  border-color: #e05555;
+  box-shadow: 0 0 0 3px rgba(224, 85, 85, 0.1);
+}
+
+.custom-select__trigger.has-value,
+.custom-select.has-value .custom-select__trigger {
+  color: var(--color-white);
+}
+
+.custom-select__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select__arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.custom-select.open .custom-select__arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.custom-select__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #1a1a1a;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  z-index: 50;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.custom-select.open .custom-select__dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Opción individual */
+.custom-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.custom-select__option:last-child {
+  border-bottom: none;
+}
+
+.custom-select__option:hover {
+  background: rgba(201, 168, 76, 0.07);
+}
+
+.custom-select__option.selected {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.custom-select__option.placeholder {
+  color: var(--color-white-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.custom-select__option-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.custom-select__option-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-gold);
+}
+
+.custom-select__option-body {
+  flex: 1;
+}
+
+.custom-select__option-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.custom-select__option-desc {
+  font-size: 0.72rem;
+  color: var(--color-white-muted);
+  margin-top: 1px;
+}
+
+.custom-select__option-price {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+/* ── Custom date input ─────────────────────── */
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-input-wrapper .field__input[type="date"] {
+  padding-right: 48px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+/* Ícono calendario custom */
+.date-input-wrapper__icon {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--color-gold);
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.date-input-wrapper:focus-within .date-input-wrapper__icon {
+  opacity: 1;
+}
+
+.field__input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0; /* oculta el ícono nativo, usamos el custom */
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  right: 0;
+  cursor: pointer;
+}
+
+.field__input[type="date"]:not([value=""]):not(:placeholder-shown) {
+  color: var(--color-white);
+}
+
+/* ── Time slots grid ───────────────────────── */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 480px) {
+  .time-slots {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.time-slot {
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-white-dim);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              color var(--transition-fast), transform var(--transition-spring);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.time-slot:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  background: rgba(201, 168, 76, 0.06);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.time-slot.selected {
+  border-color: var(--color-gold);
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--color-gold-light);
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.15);
+}
+
+.time-slot.error-state,
+.time-slots.error .time-slot {
+  border-color: #e05555;
+}
+
+/* Input oculto que guarda el valor del horario */
+.time-slots-hidden {
+  display: none;
+}
+
+/* ── Submit button ─────────────────────────── */
+.booking-form__submit {
+  margin-top: var(--space-2);
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-spring), box-shadow var(--transition-base),
+              opacity var(--transition-fast);
+  box-shadow: var(--shadow-btn);
+}
+
+.booking-form__submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.booking-form__submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201, 168, 76, 0.45);
+}
+
+.booking-form__submit:hover::before { opacity: 1; }
+.booking-form__submit:active { transform: translateY(0) scale(0.99); }
+
+.booking-form__submit svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Estado loading */
+.booking-form__submit.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ── Success state ─────────────────────────── */
+.booking__success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+}
+
+.booking__success.visible {
+  display: flex;
+}
+
+.booking__success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  border: 2px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: goldPulse 2s ease-in-out infinite;
+}
+
+.booking__success-icon svg {
+  width: 30px;
+  height: 30px;
+  color: var(--color-gold);
+}
+
+.booking__success h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-white);
+}
+
+.booking__success p {
+  font-size: 0.9rem;
+  color: var(--color-white-muted);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.booking__success-reset {
+  font-size: 0.8rem;
+  color: var(--color-white-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.booking__success-reset:hover {
+  color: var(--color-gold-light);
+}
